@@ -1,0 +1,17 @@
+
+{
+  "serverMetrics": [
+    {
+      "cpuUsage": 45.2,
+      "memoryUsage": 78.1,
+      "status": "Online",
+      "lastPing": "2023-10-27T10:00:00Z"
+    },
+    {
+      "cpuUsage": 92.5,
+      "memoryUsage": 65.8,
+      "status": "Online",
+      "lastPing": "2023-10-27T10:00:00Z"
+    }
+  ]
+}

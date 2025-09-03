@@ -16,7 +16,8 @@ function (JSONModel, Device) {
             return oModel;
         },
         createJSONModel: function (sPath) {
-            var oModel = new JSONModel(sPath);
+            var oModel = new JSONModel();
+            oModel.loadData(sPath);
             return oModel;
         }
     };

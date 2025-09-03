@@ -13,41 +13,60 @@
         </HBox>
         <!-- Page title code ends -->
 
-        <!-- main graph starts-->
-        <layout:FixFlex id='chartFixFlex' minFlexSize="250">
-            <!--Below is the setting panel -->
-            <layout:flexContent>
-                <viz:VizFrame id="idVizFrame" uiConfig="{applicationSet:'fiori'}" height='100%' width="100%" vizType='line'>
-                    <viz:dataset>
-                        <viz.data:FlattenedDataset data="{/milk}">
-                            <viz.data:dimensions>
-                                <viz.data:DimensionDefinition name="Week" value="{Week}" />
-                            </viz.data:dimensions>
-                            <viz.data:measures>
-                                <viz.data:MeasureDefinition name="Revenue" value="{Revenue}" />
-                                <viz.data:MeasureDefinition name="Cost" value="{Cost}" />
-                            </viz.data:measures>
-                        </viz.data:FlattenedDataset>
-                    </viz:dataset>
+        <!-- server graph starts-->
+        <viz:VizFrame  vizProperties="{ title: {text : 'Server Metrices', visible : true}}" id="idVizFrameServer" uiConfig="{applicationSet:'fiori'}" height='90%' width="100%" vizType='line'>
+            <viz:dataset>
+                <viz.data:FlattenedDataset data="{/serverMetrics}">
+                    <viz.data:dimensions>
+                        <viz.data:DimensionDefinition name="cpuUsage" value="{cpuUsage}" />
+                    </viz.data:dimensions>
+                    <viz.data:measures>
+                        <viz.data:MeasureDefinition name="memoryUsage" value="{memoryUsage}" />
+                    </viz.data:measures>
+                </viz.data:FlattenedDataset>
+            </viz:dataset>
 
-                    <viz:feeds>
-                        <viz.feeds:FeedItem id='valueAxisFeed' uid="valueAxis" type="Measure" values="Revenue" />
-                        <viz.feeds:FeedItem id='categoryAxisFeed' uid="categoryAxis" type="Dimension" values="Week" />
-                    </viz:feeds>
-                    <viz:dependents>
-                        <viz:Popover id="idPopOver"></viz:Popover>
-                    </viz:dependents>
-                </viz:VizFrame>
-            </layout:flexContent>
-        </layout:FixFlex>
-        <!-- main graph ends -->
+            <viz:feeds>
+                <viz.feeds:FeedItem id='valueAxisFeed' uid="valueAxis" type="Measure" values="memoryUsage" />
+                <viz.feeds:FeedItem id='categoryAxisFeed' uid="categoryAxis" type="Dimension" values="cpuUsage" />
+            </viz:feeds>
+            <viz:dependents>
+                <viz:Popover id="idPopOver"></viz:Popover>
+            </viz:dependents>
+        </viz:VizFrame>
+        <!-- server graph ends -->
+
+        <!-- sensor graph starts -->
+
+            <viz:VizFrame vizProperties="{ title: {text : 'Sensor Metrices', visible : true}}" id="idVizFrameSensor" uiConfig="{applicationSet:'fiori'}" height='90%' width="100%" vizType='bar' visible="false">
+            <viz:dataset>
+                <viz.data:FlattenedDataset data="{/sensorMatrics}">
+                    <viz.data:dimensions>
+                        <viz.data:DimensionDefinition name="temperature" value="{temperature}" />
+                    </viz.data:dimensions>
+                    <viz.data:measures>
+                        <viz.data:MeasureDefinition name="humidity" value="{humidity}" />
+                    </viz.data:measures>
+                </viz.data:FlattenedDataset>
+            </viz:dataset>
+
+            <viz:feeds>
+                <viz.feeds:FeedItem id='valueAxisFeedSensor' uid="valueAxis" type="Measure" values="humidity" />
+                <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="temperature" />
+            </viz:feeds>
+            <viz:dependents>
+                <viz:Popover id="idPopOverSesnor"></viz:Popover>
+            </viz:dependents>
+        </viz:VizFrame>
+
+        <!-- sensor graph ends -->
 
         <!-- footer code starts -->
         <footer>
             <OverflowToolbar id="pageFooter">
                 <ToolbarSpacer/>
-                <OverflowToolbarButton tooltip="Server Health" text="Server Health" icon="sap-icon://temperature"/>
-                <OverflowToolbarButton tooltip="IOT sensors" text="IOT sensors" icon="sap-icon://biometric-thumb"/>
+                <OverflowToolbarButton press="onShowServer" tooltip="Server Health" text="Server Health" icon="sap-icon://temperature"/>
+                <OverflowToolbarButton press="onShowSensor" tooltip="IOT sensors" text="IOT sensors" icon="sap-icon://biometric-thumb"/>
                 <OverflowToolbarButton tooltip="Logistics" text="Logistics" icon="sap-icon://shipping-status"/>
             </OverflowToolbar>
         </footer>

@@ -22,8 +22,8 @@ sap.ui.define(
 
         var dataSensor = this.getView().getModel().getProperty("/sensorMatrics");
         var newDataSensor = {
-          temperature: Math.floor(Math.random() * 100),
-          humidity: Math.floor(Math.random() * 100),
+          temperature: Math.floor(Math.random() * (40 - 30) ) + 30,
+          humidity: Math.floor(Math.random() * (10 - 5) ) + 5,
         };
         dataSensor.push(newDataSensor);
         this.getView().getModel().setProperty("/sensorMatrics", dataSensor);

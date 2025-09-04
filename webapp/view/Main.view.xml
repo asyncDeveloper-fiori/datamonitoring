@@ -4,7 +4,9 @@
     xmlns:viz="sap.viz.ui5.controls"
     xmlns:layout="sap.ui.layout"
     xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds"
-    xmlns:viz.data="sap.viz.ui5.data">
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:commons="sap.ui.commons"
+    xmlns:vbm="sap.ui.vbm">
     <Page id="page" title="{i18n>title}" showHeader="false">
 
         <!-- Page title code starts -->
@@ -14,7 +16,7 @@
         <!-- Page title code ends -->
 
         <!-- server graph starts-->
-        <viz:VizFrame  vizProperties="{ title: {text : 'Server Metrices', visible : true}}" id="idVizFrameServer" uiConfig="{applicationSet:'fiori'}" height='90%' width="100%" vizType='line'>
+        <viz:VizFrame  vizProperties="{ title: {text : 'Server Metrices', visible : true}}" id="idVizFrameServer" uiConfig="{applicationSet:'fiori'}" height='88%' width="100%" vizType='line'>
             <viz:dataset>
                 <viz.data:FlattenedDataset data="{/serverMetrics}">
                     <viz.data:dimensions>
@@ -38,7 +40,7 @@
 
         <!-- sensor graph starts -->
 
-            <viz:VizFrame vizProperties="{ title: {text : 'Sensor Metrices', visible : true}}" id="idVizFrameSensor" uiConfig="{applicationSet:'fiori'}" height='90%' width="100%" vizType='bar' visible="false">
+            <viz:VizFrame vizProperties="{ title: {text : 'Sensor Metrices', visible : true}}" id="idVizFrameSensor" uiConfig="{applicationSet:'fiori'}" height='88%' width="100%" vizType='bar' visible="false">
             <viz:dataset>
                 <viz.data:FlattenedDataset data="{/sensorMatrics}">
                     <viz.data:dimensions>
@@ -61,13 +63,32 @@
 
         <!-- sensor graph ends -->
 
+        <!-- logistics delivery map starts -->
+
+        <vbm:AnalyticMap id="vbi" width="100%" xmlns:l="sap.ui.layout" visible="false"
+				height="88%" initialPosition="0;10;0" regionClick="onRegionClick"
+				regionContextMenu="onRegionContextMenu">
+				<vbm:vos>
+					<vbm:Spots items="{/spots}" click="onClickItem"
+						contextMenu="onContextMenuItem">
+						<vbm:Spot position="{pos}" tooltip="{tooltip}" type="{type}"
+							text="{text}" click="onClickSpot" contextMenu="onContextMenuSpot" />
+					</vbm:Spots>
+					<vbm:Spots>
+					</vbm:Spots>
+					<vbm:Spots id="eSpot" />
+				</vbm:vos>
+			</vbm:AnalyticMap>
+
+        <!-- logistics delivery map ends -->
+
         <!-- footer code starts -->
         <footer>
             <OverflowToolbar id="pageFooter">
                 <ToolbarSpacer/>
                 <OverflowToolbarButton press="onShowServer" tooltip="Server Health" text="Server Health" icon="sap-icon://temperature"/>
                 <OverflowToolbarButton press="onShowSensor" tooltip="IOT sensors" text="IOT sensors" icon="sap-icon://biometric-thumb"/>
-                <OverflowToolbarButton tooltip="Logistics" text="Logistics" icon="sap-icon://shipping-status"/>
+                <OverflowToolbarButton press="onShowLogistics" tooltip="Logistics" text="Logistics" icon="sap-icon://shipping-status"/>
             </OverflowToolbar>
         </footer>
         <!-- footer code ends -->

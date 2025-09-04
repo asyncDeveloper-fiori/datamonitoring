@@ -19,5 +19,15 @@
       "temperature": 23.0,
       "humidity": 8.5
     }
-  ]
+  ],
+
+	"spots" :
+		[
+			{
+				"pos": "84.853584;22.260423;0",
+				"tooltip": "Order ID: 1234\nStatus: In Transit",
+				"type": "Inactive",
+				"text": "1234"
+			}
+		]
 }

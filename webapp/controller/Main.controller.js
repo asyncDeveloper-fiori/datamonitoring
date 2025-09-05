@@ -1,6 +1,6 @@
 sap.ui.define(
-  ["sap/ui/core/mvc/Controller", "datamonitering/model/models"],
-  (Controller, models) => {
+  ["sap/ui/core/mvc/Controller", "datamonitering/model/models","sap/m/MessageBox"],
+  (Controller, models,MessageBox) => {
     "use strict";
 
     return Controller.extend("datamonitering.controller.Main", {
@@ -19,6 +19,9 @@ sap.ui.define(
           cpuUsage: Math.floor(Math.random() * 100),
           memoryUsage: Math.floor(Math.random() * 100),
         };
+        if(newDataServer.cpuUsage>90 && this.getView().byId("idVizFrameServer").getVisible()){
+          MessageBox.error("High CPU Usage detected: "+newDataServer.cpuUsage+"%");
+        }
         dataServer.push(newDataServer);
         this.getView().getModel().setProperty("/serverMetrics", dataServer);
 
@@ -58,16 +61,19 @@ sap.ui.define(
         this.getView().byId("idVizFrameServer").setVisible(true);
         this.getView().byId("idVizFrameSensor").setVisible(false);
         this.getView().byId("vbi").setVisible(false);
+        this.getView().byId("logisticsHeader").setVisible(false);
       },
       onShowSensor() {
         this.getView().byId("idVizFrameSensor").setVisible(true);
         this.getView().byId("idVizFrameServer").setVisible(false);
         this.getView().byId("vbi").setVisible(false);
+        this.getView().byId("logisticsHeader").setVisible(false);
       },
       onShowLogistics() {
         this.getView().byId("idVizFrameSensor").setVisible(false);
         this.getView().byId("idVizFrameServer").setVisible(false);
         this.getView().byId("vbi").setVisible(true);
+        this.getView().byId("logisticsHeader").setVisible(true);
       },
       pathSpots(lat, lng, stepSize = 0.00001) {
         const angle = Math.random() * 2 * Math.PI;

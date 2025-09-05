@@ -16,7 +16,7 @@
         <!-- Page title code ends -->
 
         <!-- server graph starts-->
-        <viz:VizFrame  vizProperties="{ title: {text : 'Server Metrices', visible : true}}" id="idVizFrameServer" uiConfig="{applicationSet:'fiori'}" height='88%' width="100%" vizType='line'>
+        <viz:VizFrame  vizProperties="{ title: {text : 'Server Metrices', visible : true}}" id="idVizFrameServer" uiConfig="{applicationSet:'fiori'}" height='85%' width="100%" vizType='line'>
             <viz:dataset>
                 <viz.data:FlattenedDataset data="{/serverMetrics}">
                     <viz.data:dimensions>
@@ -40,7 +40,7 @@
 
         <!-- sensor graph starts -->
 
-            <viz:VizFrame vizProperties="{ title: {text : 'Sensor Metrices', visible : true}}" id="idVizFrameSensor" uiConfig="{applicationSet:'fiori'}" height='88%' width="100%" vizType='bar' visible="false">
+            <viz:VizFrame vizProperties="{ title: {text : 'Sensor Metrices', visible : true}}" id="idVizFrameSensor" uiConfig="{applicationSet:'fiori'}" height='85%' width="100%" vizType='bar' visible="false">
             <viz:dataset>
                 <viz.data:FlattenedDataset data="{/sensorMatrics}">
                     <viz.data:dimensions>
@@ -64,9 +64,9 @@
         <!-- sensor graph ends -->
 
         <!-- logistics delivery map starts -->
-
-        <vbm:AnalyticMap id="vbi" width="100%" xmlns:l="sap.ui.layout" visible="false"
-				height="88%" initialPosition="0;10;0" regionClick="onRegionClick"
+        <HBox alignItems="Center" visible="false" id="logisticsHeader" justifyContent="Center"><Text text="Logistics/Shipment Tracker" /></HBox>
+        <vbm:AnalyticMap  id="vbi" width="100%" xmlns:l="sap.ui.layout" visible="false"
+				height="78%" initialPosition="0;10;0" regionClick="onRegionClick"
 				regionContextMenu="onRegionContextMenu">
 				<vbm:vos>
 					<vbm:Spots items="{/spots}" click="onClickItem"
